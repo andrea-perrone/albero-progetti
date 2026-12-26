@@ -11,7 +11,7 @@ Serve Node 18 o superiore. Non ci sono pacchetti da installare.
 Apri http://localhost:5173. In locale il pannello di configurazione (icona in alto a destra) è sempre disponibile.
 
 - Le bozze finiscono in `bozze.json`, escluso da git.
-- **Pubblica** scrive i progetti scelti dentro `index.html`: poi fai commit e push.
+- **Pubblica** scrive i progetti scelti dentro `index.html`: poi esegui `npm run salva`.
 
 ## File
 
@@ -24,6 +24,8 @@ Apri http://localhost:5173. In locale il pannello di configurazione (icona in al
 | `js/store.js` | Salvataggio: locale o sola lettura |
 | `js/shell.js` | Modello di `index.html` |
 | `css/style.css` | Stile |
+| `scripts/anteprima.mjs` | Genera l'animazione `anteprima/albero.gif` |
+| `scripts/salva.mjs` | Controlla, fa commit e push |
 
 `index.html` è generato. Per cambiarne la struttura modifica `js/shell.js`, poi esegui `npm run build`: i progetti pubblicati restano.
 
@@ -38,8 +40,32 @@ Apri http://localhost:5173. In locale il pannello di configurazione (icona in al
 
 È un sito statico: bastano `index.html`, `thumb.png`, `css/` e `js/`. Funziona su GitHub Pages, Netlify, Cloudflare Pages o un server qualsiasi. Fuori da localhost il pannello non compare: si modifica in locale, si pubblica e si fa push.
 
+Per collegare un dominio a GitHub Pages:
+
+1. Dal tuo provider DNS crea un record `CNAME` da `www` a `andrea-perrone.github.io`. Per il dominio senza `www` servono i record `A` indicati nella [guida di GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+2. Nel repository apri **Settings > Pages**, scrivi il dominio in **Custom domain** e salva. GitHub aggiunge un file `CNAME`: scaricalo con `git pull`.
+3. Quando il controllo DNS è riuscito, attiva **Enforce HTTPS**.
+
 ## Come lavorare
 
 - **Branch**: `main` è la versione online. Per ogni modifica crea un branch, per esempio `git switch -c feat/nuova-demo`, e uniscilo quando funziona.
 - **Commit**: brevi, in italiano e su una cosa sola, con un prefisso: `feat:` novità, `fix:` correzioni, `docs:` documentazione, `chore:` manutenzione.
 - **Versioni**: aggiorna `CHANGELOG.md` e `version` in `package.json`, poi crea il tag con `git tag -a v1.1.0 -m "Versione 1.1.0"` e invialo con `git push origin v1.1.0`.
+
+## Aggiornare il sito
+
+1. Avvia `npm run dev` e modifica i progetti dal pannello.
+2. Premi **Pubblica**.
+3. Esegui `npm run salva`: controlla che `bozze.json` sia escluso, mostra le modifiche, chiede il messaggio, poi fa commit e push. Il sito si aggiorna in un minuto o due.
+
+`bozze.json` esiste solo sul computer in cui lavori: fanne una copia altrove.
+
+## Animazione per il profilo
+
+Rigenerala quando aggiungi o togli progetti, o quando cambia l'aspetto dell'albero:
+
+    npm install
+    npx playwright install chromium
+    npm run anteprima
+
+Le prime due righe servono solo la prima volta, insieme a [ffmpeg](https://ffmpeg.org/). Il risultato è `anteprima/albero.gif`: copialo anche nel repository del profilo. Playwright e ffmpeg non sono usati dal sito.
