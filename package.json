@@ -5,7 +5,9 @@
     "type": "module",
     "scripts": {
         "dev": "node server.mjs",
-        "build": "node build.mjs"
+        "build": "node build.mjs",
+        "anteprima": "node scripts/anteprima.mjs",
+        "salva": "node scripts/salva.mjs"
     },
     "engines": {
         "node": ">=18"
