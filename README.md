@@ -2,7 +2,11 @@
 
 Portfolio in 3D: un albero bionico al neon che cresce nello spazio profondo. Ogni cubo luminoso è un progetto.
 
-Dal pulsante **Impostazioni**, in alto a destra, si sceglie l'aspetto: **Neon** (predefinito) oppure **Oro**, l'albero dorato nel quarzo bianco. La scelta resta memorizzata nel browser.
+Dal pulsante **Impostazioni**, in alto a destra, si sceglie l'aspetto. La scelta resta memorizzata nel browser.
+
+- **Neon** (predefinito): albero bionico nello spazio.
+- **Oro**: albero dorato nel quarzo bianco.
+- **Marmo**: corde d'oro intrecciate, foglie di marmo bianco e progetti di smeraldo, nel vuoto nero.
 
 ## Avvio in locale
 
@@ -21,6 +25,8 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 | --- | --- |
 | `js/shape.js` | Forma dell'albero: filamenti, rami, foglie, posizioni delle gemme |
 | `js/scene-oro.js` | Scena del tema Oro, indipendente da quella Neon |
+| `js/scene-marmo.js` | Scena del tema Marmo: oro, marmo, smeraldi, pavimento riflettente |
+| `js/forma-marmo.js` | Forma dell'albero Marmo: radici separate che salgono e diventano rami |
 | `js/scene.js` | Tema Neon: albero, materiali, luci, bagliore, camera, animazioni |
 | `js/spazio.js` | Nebulosa, stelle, pianeta, buco nero, comete, orbite, piattaforma |
 | `js/demos.js` | Le otto mini demo |
@@ -43,6 +49,7 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 - Forma e densità della chioma: `buildShape` in `js/shape.js`
 - Durata dell'intro: funzione `frame` in `js/scene.js`
 - Tema Oro: materiale `bark` e funzione `quartz` in `js/scene-oro.js`
+- Tema Marmo: `bark`, `marmo`, `tMarmo` e `pavimento` in `js/scene-marmo.js`; treccia e radici in `js/forma-marmo.js`
 
 ## Dominio proprio
 

@@ -38,7 +38,7 @@ document.querySelectorAll('.temi button').forEach(b => { b.setAttribute('aria-pr
 addEventListener('pointerdown', e => { if (!e.target.closest('#impostazioni,#barra')) menu(false); });
 
 const canGL = () => { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; } };
-try { if (!canGL()) throw 0; const { createScene } = await import(tema === 'oro' ? './scene-oro.js' : './scene.js'); view = createScene($('scena'), { calm: calm(), ...events }); view.onFrame = place; }
+try { if (!canGL()) throw 0; const { createScene } = await import({ oro: './scene-oro.js', marmo: './scene-marmo.js' }[tema] || './scene.js'); view = createScene($('scena'), { calm: calm(), ...events }); view.onFrame = place; }
 catch (e) { if (e) console.warn(e); const { createFallback } = await import('./fallback.js'); $('scena').hidden = true; $('piano').hidden = false; guida.hidden = true; view = createFallback($('piano'), { ...events, tema }); }
 view.setProjects(projects); names(); view.start(); $('scena').classList.add('on');
 setTimeout(() => { if (!mode) guida.classList.add('on'); setTimeout(() => guida.classList.remove('on'), 7000); }, calm() ? 300 : 4200);

@@ -4,6 +4,10 @@ Le modifiche rilevanti del progetto, dalla più recente. Le versioni seguono il 
 
 ## [Non rilasciato]
 
+### Aggiunto
+
+- Aspetto Marmo: radici d'oro lunghe e separate che si intrecciano nel tronco e diventano rami, foglie di marmo bianco, progetti di smeraldo e sfondo nero con pavimento riflettente.
+
 ### Modificato
 
 - Animazione del profilo: albero già cresciuto a inquadratura ferma, in ciclo continuo, a 800x420 e 20 fotogrammi al secondo.
