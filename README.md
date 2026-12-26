@@ -1,12 +1,12 @@
 # Albero dei progetti
 
-Portfolio in 3D: un albero bionico al neon che cresce nello spazio profondo. Ogni cubo luminoso è un progetto.
+Portfolio in 3D: un albero d'oro con foglie di marmo bianco che cresce nel vuoto. Ogni smeraldo appeso ai rami è un progetto.
 
 Dal pulsante **Impostazioni**, in alto a destra, si sceglie l'aspetto. La scelta resta memorizzata nel browser.
 
-- **Neon** (predefinito): albero bionico nello spazio.
+- **Marmo** (predefinito): corde d'oro intrecciate, foglie di marmo bianco e progetti di smeraldo, nel vuoto nero.
+- **Neon**: albero bionico nello spazio, con i progetti in cubi luminosi.
 - **Oro**: albero dorato nel quarzo bianco.
-- **Marmo**: corde d'oro intrecciate, foglie di marmo bianco e progetti di smeraldo, nel vuoto nero.
 
 ## Avvio in locale
 
@@ -23,7 +23,7 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 
 | File | Contenuto |
 | --- | --- |
-| `js/shape.js` | Forma dell'albero: filamenti, rami, foglie, posizioni delle gemme |
+| `js/shape.js` | Forma dell'albero Neon e Oro: filamenti, rami, foglie, posizioni delle gemme |
 | `js/scene-oro.js` | Scena del tema Oro, indipendente da quella Neon |
 | `js/scene-marmo.js` | Scena del tema Marmo: oro, marmo, smeraldi, pavimento riflettente |
 | `js/forma-marmo.js` | Forma dell'albero Marmo: radici separate che salgono e diventano rami |
@@ -34,7 +34,7 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 | `js/store.js` | Salvataggio: locale o sola lettura |
 | `js/shell.js` | Modello di `index.html` |
 | `css/style.css` | Stile |
-| `scripts/anteprima.mjs` | Genera l'animazione `anteprima/albero.gif` |
+| `scripts/anteprima.mjs` | Genera l'animazione `anteprima/albero.webp` |
 | `scripts/salva.mjs` | Controlla, fa commit e push |
 
 `index.html` è generato. Per cambiarne la struttura modifica `js/shell.js`, poi esegui `npm run build`: i progetti pubblicati restano.
@@ -46,8 +46,8 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 - Colori al neon: `TINTE`, `CIANO` e `MAGENTA` in `js/spazio.js`, `neon` in `js/scene.js`
 - Intensità del bagliore: `UnrealBloomPass` in `js/scene.js`
 - Posizione di pianeta e buco nero: `pianeta` e `buco` in `js/spazio.js`
-- Forma e densità della chioma: `buildShape` in `js/shape.js`
-- Durata dell'intro: funzione `frame` in `js/scene.js`
+- Forma e densità della chioma: `RAGGIO`, `ORLO`, `PIEGA` e `alto` in `js/forma-marmo.js` per Marmo, `buildShape` in `js/shape.js` per Neon e Oro
+- Durata dell'intro: funzione `frame` nella scena del tema
 - Tema Oro: materiale `bark` e funzione `quartz` in `js/scene-oro.js`
 - Tema Marmo: `bark`, `marmo`, `tMarmo` e `pavimento` in `js/scene-marmo.js`; treccia e radici in `js/forma-marmo.js`
 
@@ -83,4 +83,4 @@ Rigenerala quando aggiungi o togli progetti, o quando cambia l'aspetto dell'albe
     npx playwright install chromium
     npm run anteprima
 
-Le prime due righe servono solo la prima volta, insieme a [ffmpeg](https://ffmpeg.org/). Il risultato è `anteprima/albero.gif`: copialo anche nel repository del profilo. Playwright e ffmpeg non sono usati dal sito.
+Le prime due righe servono solo la prima volta, insieme a [ffmpeg](https://ffmpeg.org/). Il risultato è `anteprima/albero.webp`: copialo anche nel repository del profilo. Le inquadrature sono in `RIPRESE`, in cima a `scripts/anteprima.mjs`. Il formato è WebP animato: a parità di peso è molto più nitido di una GIF. Playwright e ffmpeg non sono usati dal sito.

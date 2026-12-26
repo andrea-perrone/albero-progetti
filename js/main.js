@@ -31,14 +31,14 @@ async function openConfig(f) {
 }
 
 /* impostazioni: aspetto per tutti, gestione dei progetti solo in locale */
-const tema = document.documentElement.dataset.tema || 'neon';
+const tema = document.documentElement.dataset.tema || 'marmo';
 function menu(apri) { $('impostazioni').hidden = !apri; $('apri-impostazioni').setAttribute('aria-expanded', apri); }
 $('apri-impostazioni').onclick = () => menu($('impostazioni').hidden);
 document.querySelectorAll('.temi button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tema === tema); b.onclick = () => { if (b.dataset.tema === tema) return menu(false); try { localStorage.setItem('tema', b.dataset.tema); } catch { return; } location.reload(); }; });
 addEventListener('pointerdown', e => { if (!e.target.closest('#impostazioni,#barra')) menu(false); });
 
 const canGL = () => { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; } };
-try { if (!canGL()) throw 0; const { createScene } = await import({ oro: './scene-oro.js', marmo: './scene-marmo.js' }[tema] || './scene.js'); view = createScene($('scena'), { calm: calm(), ...events }); view.onFrame = place; }
+try { if (!canGL()) throw 0; const { createScene } = await import({ neon: './scene.js', oro: './scene-oro.js' }[tema] || './scene-marmo.js'); view = createScene($('scena'), { calm: calm(), ...events }); view.onFrame = place; }
 catch (e) { if (e) console.warn(e); const { createFallback } = await import('./fallback.js'); $('scena').hidden = true; $('piano').hidden = false; guida.hidden = true; view = createFallback($('piano'), { ...events, tema }); }
 view.setProjects(projects); names(); view.start(); $('scena').classList.add('on');
 setTimeout(() => { if (!mode) guida.classList.add('on'); setTimeout(() => guida.classList.remove('on'), 7000); }, calm() ? 300 : 4200);

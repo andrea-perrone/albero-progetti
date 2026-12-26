@@ -2,15 +2,16 @@
 
 Le modifiche rilevanti del progetto, dalla più recente. Le versioni seguono il [versionamento semantico](https://semver.org/lang/it/).
 
-## [Non rilasciato]
+## [1.2.0] - 2026-12-26
 
 ### Aggiunto
 
-- Aspetto Marmo: radici d'oro lunghe e separate che si intrecciano nel tronco e diventano rami, foglie di marmo bianco, progetti di smeraldo e sfondo nero con pavimento riflettente.
+- Aspetto Marmo: radici d'oro lunghe e separate che si intrecciano nel tronco e diventano rami, chioma a cupola di foglie di marmo bianco, progetti di smeraldo appesi alla fine dei rami, sfondo nero con pavimento riflettente.
 
 ### Modificato
 
-- Animazione del profilo: albero già cresciuto a inquadratura ferma, in ciclo continuo, a 800x420 e 20 fotogrammi al secondo.
+- Marmo è l'aspetto predefinito. Neon e Oro si scelgono da Impostazioni.
+- Animazione del profilo in WebP: dall'albero intero allo smeraldo, poi le foglie da vicino e il riflesso visto dall'alto.
 
 ## [1.1.0] - 2026-12-26
 
