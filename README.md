@@ -1,0 +1,45 @@
+# Albero dei progetti
+
+Portfolio in 3D: un albero della vita dorato in un ambiente di quarzo bianco. Ogni gemma è un progetto.
+
+## Avvio in locale
+
+Serve Node 18 o superiore. Non ci sono pacchetti da installare.
+
+    npm run dev
+
+Apri http://localhost:5173. In locale il pannello di configurazione (icona in alto a destra) è sempre disponibile.
+
+- Le bozze finiscono in `bozze.json`, escluso da git.
+- **Pubblica** scrive i progetti scelti dentro `index.html`: poi fai commit e push.
+
+## File
+
+| File | Contenuto |
+| --- | --- |
+| `js/shape.js` | Forma dell'albero: filamenti, rami, foglie, posizioni delle gemme |
+| `js/scene.js` | Scena 3D, materiali, luci, camera, animazioni |
+| `js/demos.js` | Le otto mini demo |
+| `js/config.js` | Pannello di configurazione e import |
+| `js/store.js` | Salvataggio: locale o sola lettura |
+| `js/shell.js` | Modello di `index.html` |
+| `css/style.css` | Stile |
+
+`index.html` è generato. Per cambiarne la struttura modifica `js/shell.js`, poi esegui `npm run build`: i progetti pubblicati restano.
+
+## Ritocchi frequenti
+
+- Colore dell'oro: `gold` in `js/scene.js`
+- Venature del quarzo: funzione `quartz` in `js/scene.js`
+- Forma e densità della chioma: `buildShape` in `js/shape.js`
+- Durata dell'intro: funzione `frame` in `js/scene.js`
+
+## Dominio proprio
+
+È un sito statico: bastano `index.html`, `thumb.png`, `css/` e `js/`. Funziona su GitHub Pages, Netlify, Cloudflare Pages o un server qualsiasi. Fuori da localhost il pannello non compare: si modifica in locale, si pubblica e si fa push.
+
+## Come lavorare
+
+- **Branch**: `main` è la versione online. Per ogni modifica crea un branch, per esempio `git switch -c feat/nuova-demo`, e uniscilo quando funziona.
+- **Commit**: brevi, in italiano e su una cosa sola, con un prefisso: `feat:` novità, `fix:` correzioni, `docs:` documentazione, `chore:` manutenzione.
+- **Versioni**: aggiorna `CHANGELOG.md` e `version` in `package.json`, poi crea il tag con `git tag -a v1.1.0 -m "Versione 1.1.0"` e invialo con `git push origin v1.1.0`.
