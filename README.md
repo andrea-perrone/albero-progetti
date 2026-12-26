@@ -83,4 +83,4 @@ Rigenerala quando aggiungi o togli progetti, o quando cambia l'aspetto dell'albe
     npx playwright install chromium
     npm run anteprima
 
-Le prime due righe servono solo la prima volta, insieme a [ffmpeg](https://ffmpeg.org/). Il risultato è `anteprima/albero.webp`: copialo anche nel repository del profilo. Le inquadrature sono in `RIPRESE`, in cima a `scripts/anteprima.mjs`. Il formato è WebP animato: a parità di peso è molto più nitido di una GIF. Playwright e ffmpeg non sono usati dal sito.
+Le prime due righe servono solo la prima volta, insieme a [ffmpeg](https://ffmpeg.org/). Il risultato è `anteprima/albero.webp`: copialo anche nel repository del profilo. La ripresa è unica, senza tagli: il percorso della camera è in `RIPRESA`, in cima a `scripts/anteprima.mjs`. Il formato è WebP animato: a parità di peso è molto più nitido di una GIF. Playwright e ffmpeg non sono usati dal sito.

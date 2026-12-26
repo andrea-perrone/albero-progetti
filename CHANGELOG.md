@@ -2,6 +2,12 @@
 
 Le modifiche rilevanti del progetto, dalla più recente. Le versioni seguono il [versionamento semantico](https://semver.org/lang/it/).
 
+## [Non rilasciato]
+
+### Modificato
+
+- Animazione del profilo: un'unica ripresa continua, dall'albero di fronte al riflesso visto dall'alto, poi lo smeraldo e le foglie, e di nuovo all'inizio.
+
 ## [1.2.0] - 2026-12-26
 
 ### Aggiunto
