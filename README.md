@@ -1,6 +1,8 @@
 # Albero dei progetti
 
-Portfolio in 3D: un albero bionico al neon che cresce nello spazio profondo. Ogni gemma è un progetto.
+Portfolio in 3D: un albero bionico al neon che cresce nello spazio profondo. Ogni cubo luminoso è un progetto.
+
+Dal pulsante **Impostazioni**, in alto a destra, si sceglie l'aspetto: **Neon** (predefinito) oppure **Oro**, l'albero dorato nel quarzo bianco. La scelta resta memorizzata nel browser.
 
 ## Avvio in locale
 
@@ -8,7 +10,7 @@ Serve Node 18 o superiore. Non ci sono pacchetti da installare.
 
     npm run dev
 
-Apri http://localhost:5173. In locale il pannello di configurazione (icona in alto a destra) è sempre disponibile.
+Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**, si apre il pannello di configurazione.
 
 - Le bozze finiscono in `bozze.json`, escluso da git.
 - **Pubblica** scrive i progetti scelti dentro `index.html`: poi esegui `npm run salva`.
@@ -18,7 +20,8 @@ Apri http://localhost:5173. In locale il pannello di configurazione (icona in al
 | File | Contenuto |
 | --- | --- |
 | `js/shape.js` | Forma dell'albero: filamenti, rami, foglie, posizioni delle gemme |
-| `js/scene.js` | Albero, materiali, luci, bagliore, camera, animazioni |
+| `js/scene-oro.js` | Scena del tema Oro, indipendente da quella Neon |
+| `js/scene.js` | Tema Neon: albero, materiali, luci, bagliore, camera, animazioni |
 | `js/spazio.js` | Nebulosa, stelle, pianeta, buco nero, comete, orbite, piattaforma |
 | `js/demos.js` | Le otto mini demo |
 | `js/config.js` | Pannello di configurazione e import |
@@ -32,11 +35,14 @@ Apri http://localhost:5173. In locale il pannello di configurazione (icona in al
 
 ## Ritocchi frequenti
 
+- Colori dell'interfaccia: variabili in cima a `css/style.css`, una serie per tema
+- Segnaposto dei progetti: `LIME` e `setProjects` in `js/scene.js`
 - Colori al neon: `TINTE`, `CIANO` e `MAGENTA` in `js/spazio.js`, `neon` in `js/scene.js`
 - Intensità del bagliore: `UnrealBloomPass` in `js/scene.js`
 - Posizione di pianeta e buco nero: `pianeta` e `buco` in `js/spazio.js`
 - Forma e densità della chioma: `buildShape` in `js/shape.js`
 - Durata dell'intro: funzione `frame` in `js/scene.js`
+- Tema Oro: materiale `bark` e funzione `quartz` in `js/scene-oro.js`
 
 ## Dominio proprio
 

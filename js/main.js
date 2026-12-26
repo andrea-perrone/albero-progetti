@@ -25,19 +25,26 @@ const set = l => { projects = l; view.setProjects(l); names(); empty(); };
 const empty = () => { $('primo').hidden = !admin || mode != null || projects.length > 0; };
 
 async function openConfig(f) {
-  from = $('apri-config'); clear(); events.onIdle(); events.onHover(null); view.close(); mode = 'config'; panel.hidden = false; panel.classList.add('largo'); empty(); view.setShift(spazio());
+  menu(false); from = $('apri-impostazioni'); clear(); events.onIdle(); events.onHover(null); view.close(); mode = 'config'; panel.hidden = false; panel.classList.add('largo'); empty(); view.setShift(spazio());
   try { const { config } = await import('./config.js'); const c = config({ store: admin, root: panel, close: () => { set(published()); close(); }, preview: set, max: view.max }); set(admin.list().filter(p => p.visibile)); f ? c.form() : c.home();
   } catch (e) { console.error(e); panel.replaceChildren(h('div.cima', h('span', 'Configurazione'), h('button.quad', { 'aria-label': 'Chiudi', onclick: close }, '\u00d7')), h('p.avviso.err', 'Le bozze non sono raggiungibili adesso. Chiudi e riprova tra poco.')); }
 }
 
+/* impostazioni: aspetto per tutti, gestione dei progetti solo in locale */
+const tema = document.documentElement.dataset.tema || 'neon';
+function menu(apri) { $('impostazioni').hidden = !apri; $('apri-impostazioni').setAttribute('aria-expanded', apri); }
+$('apri-impostazioni').onclick = () => menu($('impostazioni').hidden);
+document.querySelectorAll('.temi button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tema === tema); b.onclick = () => { if (b.dataset.tema === tema) return menu(false); try { localStorage.setItem('tema', b.dataset.tema); } catch { return; } location.reload(); }; });
+addEventListener('pointerdown', e => { if (!e.target.closest('#impostazioni,#barra')) menu(false); });
+
 const canGL = () => { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; } };
-try { if (!canGL()) throw 0; const { createScene } = await import('./scene.js'); view = createScene($('scena'), { calm: calm(), ...events }); view.onFrame = place; }
-catch (e) { if (e) console.warn(e); const { createFallback } = await import('./fallback.js'); $('scena').hidden = true; $('piano').hidden = false; guida.hidden = true; view = createFallback($('piano'), events); }
+try { if (!canGL()) throw 0; const { createScene } = await import(tema === 'oro' ? './scene-oro.js' : './scene.js'); view = createScene($('scena'), { calm: calm(), ...events }); view.onFrame = place; }
+catch (e) { if (e) console.warn(e); const { createFallback } = await import('./fallback.js'); $('scena').hidden = true; $('piano').hidden = false; guida.hidden = true; view = createFallback($('piano'), { ...events, tema }); }
 view.setProjects(projects); names(); view.start(); $('scena').classList.add('on');
 setTimeout(() => { if (!mode) guida.classList.add('on'); setTimeout(() => guida.classList.remove('on'), 7000); }, calm() ? 300 : 4200);
 const route = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && projects.some(p => p.id === id)) show(id); else if (mode === 'progetto') close(); };
 addEventListener('hashchange', route); route();
-addEventListener('keydown', e => { if (e.key === 'Escape' && mode === 'progetto') close(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('impostazioni').hidden) { menu(false); $('apri-impostazioni').focus(); } else if (mode === 'progetto') close(); });
 addEventListener('resize', () => { if (mode) view.setShift(spazio()); });
 $('apri-config').onclick = () => openConfig(); $('primo').onclick = () => openConfig(true);
 openStore().then(s => { admin = s; $('apri-config').hidden = !s; empty(); }).catch(() => {});

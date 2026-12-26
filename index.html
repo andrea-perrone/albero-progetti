@@ -5,7 +5,8 @@
 <title>Albero dei progetti</title>
 <meta name="description" content="Portfolio interattivo in 3D: un albero bionico al neon cresce nello spazio profondo e ogni gemma sui rami è un progetto. Si ruota trascinando, ci si avvicina scorrendo, e ogni gemma apre una scheda con mini demo e link. Anche: dashboard progetti, showcase, tree of life.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Marcellus&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<script>try{if(localStorage.getItem('tema')==='oro')document.documentElement.dataset.tema='oro'}catch{}</script>
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -17,7 +18,8 @@
 <div id="nome" aria-hidden="true"></div>
 <p id="guida">Trascina per ruotare, scorri per avvicinarti</p>
 <button id="primo" hidden>Aggiungi il primo progetto</button>
-<div id="barra"><button id="apri-config" hidden aria-label="Configurazione"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div>
+<div id="barra"><button id="apri-impostazioni" aria-label="Impostazioni" aria-expanded="false" aria-controls="impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div>
+<div id="impostazioni" role="group" aria-label="Impostazioni" hidden><p id="et-tema">Aspetto</p><div class="temi" role="group" aria-labelledby="et-tema"><button data-tema="neon"><i></i>Neon</button><button data-tema="oro"><i></i>Oro</button></div><button id="apri-config" hidden>Gestisci i progetti</button></div>
 <aside id="pannello" role="dialog" aria-modal="false" aria-labelledby="titolo-pannello" hidden></aside>
 <noscript>Questa pagina ha bisogno di JavaScript per mostrare l'albero.</noscript>
 <script type="application/json" id="progetti">[{"id":"il-mio-calendario","titolo":"Il mio calendario","descrizione":"Calendario personale e di coppia, mobile-first: impegni pubblici, privati e condivisi, inserimento in linguaggio naturale, 18 temi. HTML/CSS/JS senza dipendenze.","tecnologie":"JavaScript, calendar, calendario, firebase, javascript, mobile-first, vanilla-js","stato":"In corso","anno":"2026","link":"https://github.com/andrea-perrone/il-mio-calendario","etichetta":"Codice su GitHub"}]</script>

@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const URL_LOCALE = 'http://127.0.0.1:5173/', DURATA = 8, LIMITE = 5e6;
+// Pochi colori per restare leggeri: questi campioni, usati solo per la tavolozza, tengono verdi i segnaposto dei progetti.
+const VERDI = ['4f7f3a', '86b83a', 'b4e84a', 'd6f58a', 'ecffc4'].map((c, i) => `drawbox=x=${i * 60}:y=0:w=60:h=60:color=0x${c}:t=fill`).join();
 // Tentativi in ordine: prima meno fotogrammi al secondo, poi meno larghezza.
 const TENTATIVI = [[12.5, 800], [10, 800], [100 / 12, 800], [100 / 12, 720], [100 / 12, 640], [100 / 12, 560]];
 const root = fileURLToPath(new URL('..', import.meta.url)), uscita = join(root, 'anteprima', 'albero.gif');
@@ -28,7 +30,7 @@ async function cattura(browser, fps, dir) {
       const v = window.__app.view;
       for (let k = 0; k < passi; k++) {
         const s = (window.__t - 1000) / 1000, x = Math.min(1, Math.max(0, (s - 4.4) / 2.4)), e = x * x * (3 - 2 * x);
-        v.view(-.3 + .6 * e, .08, 13.6); v.frame(window.__t, true); window.__t += dt; // cresce, sboccia, ruota, si ferma
+        v.view(.12 + .42 * e, .1, 13.6); v.frame(window.__t, true); window.__t += dt; // cresce, sboccia, ruota, si ferma
       }
       return document.getElementById('scena').toDataURL('image/png').split(',')[1];
     }, { passi, dt });
@@ -50,7 +52,7 @@ try {
   const gif = join(tmp, 'albero.gif'); let dir, prima, ok = false;
   for (const [fps, largo] of TENTATIVI) {
     if (fps !== prima) { dir = await mkdtemp(join(tmp, 'q-')); await cattura(browser, fps, dir); prima = fps; }
-    ffmpeg(['-framerate', String(fps), '-i', join(dir, 'f%04d.png'), '-filter_complex', `scale=${largo}:-2:flags=lanczos,hqdn3d=3:3:2:2,split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`, '-loop', '0', gif]);
+    ffmpeg(['-framerate', String(fps), '-i', join(dir, 'f%04d.png'), '-filter_complex', `scale=${largo}:-2:flags=lanczos,hqdn3d=4:4:3:3,split[a][b];[a]${VERDI},palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`, '-loop', '0', gif]);
     const { size } = await stat(gif); console.log(`${fps.toFixed(1)} fps, ${largo} px: ${(size / 1e6).toFixed(2)} MB`);
     if (size < LIMITE) { ok = true; break; }
   }
