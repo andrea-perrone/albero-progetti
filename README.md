@@ -4,7 +4,7 @@ Portfolio in 3D: un albero d'oro con foglie di marmo bianco che cresce nel vuoto
 
 Dal pulsante **Impostazioni**, in alto a destra, si sceglie l'aspetto. La scelta resta memorizzata nel browser.
 
-- **Marmo** (predefinito): corde d'oro intrecciate, foglie di marmo bianco e progetti di smeraldo, nel vuoto nero.
+- **Marmo** (predefinito): corde d'oro intrecciate, foglie di marmo bianco e progetti di smeraldo, in uno spazio nero con via lattea e stelle cadenti.
 - **Neon**: albero bionico nello spazio, con i progetti in cubi luminosi.
 - **Oro**: albero dorato nel quarzo bianco.
 
@@ -25,7 +25,7 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 | --- | --- |
 | `js/shape.js` | Forma dell'albero Neon e Oro: filamenti, rami, foglie, posizioni delle gemme |
 | `js/scene-oro.js` | Scena del tema Oro, indipendente da quella Neon |
-| `js/scene-marmo.js` | Scena del tema Marmo: oro, marmo, smeraldi, pavimento riflettente |
+| `js/scene-marmo.js` | Scena del tema Marmo: oro, marmo, smeraldi, pavimento riflettente, via lattea, stelle cadenti |
 | `js/forma-marmo.js` | Forma dell'albero Marmo: radici separate che salgono e diventano rami |
 | `js/scene.js` | Tema Neon: albero, materiali, luci, bagliore, camera, animazioni |
 | `js/spazio.js` | Nebulosa, stelle, pianeta, buco nero, comete, orbite, piattaforma |
@@ -34,7 +34,7 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 | `js/store.js` | Salvataggio: locale o sola lettura |
 | `js/shell.js` | Modello di `index.html` |
 | `css/style.css` | Stile |
-| `scripts/anteprima.mjs` | Genera l'animazione `anteprima/albero.webp` |
+| `scripts/anteprima.mjs` | Genera l'animazione `anteprima/albero.avif` e la riserva `.webp` |
 | `scripts/salva.mjs` | Controlla, fa commit e push |
 
 `index.html` è generato. Per cambiarne la struttura modifica `js/shell.js`, poi esegui `npm run build`: i progetti pubblicati restano.
@@ -49,6 +49,7 @@ Apri http://localhost:5173. In locale, da **Impostazioni > Gestisci i progetti**
 - Forma e densità della chioma: `RAGGIO`, `ORLO`, `PIEGA` e `alto` in `js/forma-marmo.js` per Marmo, `buildShape` in `js/shape.js` per Neon e Oro
 - Durata dell'intro: funzione `frame` nella scena del tema
 - Tema Oro: materiale `bark` e funzione `quartz` in `js/scene-oro.js`
+- Spazio del tema Marmo: `cielo` (via lattea), `stelle`, `croci` e `cadono` (stelle cadenti) in `js/scene-marmo.js`
 - Tema Marmo: `bark`, `marmo`, `tMarmo` e `pavimento` in `js/scene-marmo.js`; treccia e radici in `js/forma-marmo.js`
 
 ## Dominio proprio
@@ -83,4 +84,9 @@ Rigenerala quando aggiungi o togli progetti, o quando cambia l'aspetto dell'albe
     npx playwright install chromium
     npm run anteprima
 
-Le prime due righe servono solo la prima volta, insieme a [ffmpeg](https://ffmpeg.org/). Il risultato è `anteprima/albero.webp`: copialo anche nel repository del profilo. La ripresa è unica, senza tagli: il percorso della camera è in `RIPRESA`, in cima a `scripts/anteprima.mjs`. Il formato è WebP animato: a parità di peso è molto più nitido di una GIF. Playwright e ffmpeg non sono usati dal sito.
+Le prime due righe servono solo la prima volta, insieme a [ffmpeg](https://ffmpeg.org/). Il risultato sono due file, da copiare anche nel repository del profilo:
+
+- `anteprima/albero.avif`: un video AV1 dentro un'immagine, a 30 fotogrammi al secondo. GitHub non mostra i tag `<video>` nei README, ma questo parte da solo e in ciclo.
+- `anteprima/albero.webp`: la riserva per i browser che non leggono AVIF.
+
+In cima a `scripts/anteprima.mjs` si cambiano il percorso della camera (`RIPRESA`), la scritta (`TITOLO`) e il suo carattere (`CARATTERE`). Playwright e ffmpeg non sono usati dal sito.

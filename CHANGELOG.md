@@ -2,11 +2,17 @@
 
 Le modifiche rilevanti del progetto, dalla più recente. Le versioni seguono il [versionamento semantico](https://semver.org/lang/it/).
 
-## [Non rilasciato]
+## [1.3.0] - 2026-12-26
+
+### Aggiunto
+
+- Aspetto Marmo: via lattea, migliaia di stelle, stelle a croce luminosa e stelle cadenti, riflesse anche nel pavimento.
+- Titolo nell'animazione del profilo.
 
 ### Modificato
 
 - Animazione del profilo: un'unica ripresa continua, dall'albero di fronte al riflesso visto dall'alto, poi lo smeraldo e le foglie, e di nuovo all'inizio.
+- Formato AVIF a 30 fotogrammi al secondo, con il WebP come riserva.
 
 ## [1.2.0] - 2026-12-26
 
