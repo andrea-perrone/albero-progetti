@@ -1,6 +1,6 @@
 # Albero dei progetti
 
-Portfolio in 3D: un albero della vita dorato in un ambiente di quarzo bianco. Ogni gemma è un progetto.
+Portfolio in 3D: un albero bionico al neon che cresce nello spazio profondo. Ogni gemma è un progetto.
 
 ## Avvio in locale
 
@@ -18,7 +18,8 @@ Apri http://localhost:5173. In locale il pannello di configurazione (icona in al
 | File | Contenuto |
 | --- | --- |
 | `js/shape.js` | Forma dell'albero: filamenti, rami, foglie, posizioni delle gemme |
-| `js/scene.js` | Scena 3D, materiali, luci, camera, animazioni |
+| `js/scene.js` | Albero, materiali, luci, bagliore, camera, animazioni |
+| `js/spazio.js` | Nebulosa, stelle, pianeta, buco nero, comete, orbite, piattaforma |
 | `js/demos.js` | Le otto mini demo |
 | `js/config.js` | Pannello di configurazione e import |
 | `js/store.js` | Salvataggio: locale o sola lettura |
@@ -31,8 +32,9 @@ Apri http://localhost:5173. In locale il pannello di configurazione (icona in al
 
 ## Ritocchi frequenti
 
-- Colore dell'oro: `gold` in `js/scene.js`
-- Venature del quarzo: funzione `quartz` in `js/scene.js`
+- Colori al neon: `TINTE`, `CIANO` e `MAGENTA` in `js/spazio.js`, `neon` in `js/scene.js`
+- Intensità del bagliore: `UnrealBloomPass` in `js/scene.js`
+- Posizione di pianeta e buco nero: `pianeta` e `buco` in `js/spazio.js`
 - Forma e densità della chioma: `buildShape` in `js/shape.js`
 - Durata dell'intro: funzione `frame` in `js/scene.js`
 

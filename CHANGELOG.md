@@ -4,6 +4,10 @@ Le modifiche rilevanti del progetto, dalla più recente. Le versioni seguono il 
 
 ## [Non rilasciato]
 
+### Modificato
+
+- Nuovo aspetto: albero bionico al neon in uno spazio 3D animato, con interfaccia scura.
+
 ### Aggiunto
 
 - `npm run anteprima`: genera l'animazione per il profilo GitHub.
