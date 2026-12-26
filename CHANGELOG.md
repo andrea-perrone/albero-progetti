@@ -2,6 +2,12 @@
 
 Le modifiche rilevanti del progetto, dalla più recente. Le versioni seguono il [versionamento semantico](https://semver.org/lang/it/).
 
+## [Non rilasciato]
+
+### Modificato
+
+- Animazione del profilo: albero già cresciuto a inquadratura ferma, in ciclo continuo, a 800x420 e 20 fotogrammi al secondo.
+
 ## [1.1.0] - 2026-12-26
 
 ### Modificato
